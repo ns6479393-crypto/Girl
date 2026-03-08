@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Dushyant</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:url("https://i.imgur.com/0G6K6YB.jpg") center/cover no-repeat;
+font-family:Arial;
+overflow:hidden;
+}
+
+/* alphabet layout */
+
+.wall{
+position:absolute;
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+display:grid;
+grid-template-columns:repeat(8,60px);
+grid-row-gap:35px;
+justify-content:center;
+font-size:40px;
+font-weight:bold;
+color:black;
+}
+
+/* glow when message appears */
+
+.glow{
+color:#ff3b3b;
+text-shadow:
+0 0 10px red,
+0 0 20px red,
+0 0 40px red;
+}
+
+/* lights */
+
+.light{
+position:absolute;
+width:16px;
+height:16px;
+border-radius:50%;
+background:#222;
+box-shadow:0 0 5px #000;
+}
+
+.on{
+box-shadow:
+0 0 10px,
+0 0 20px,
+0 0 40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wall" id="wall"></div>
+
+<audio id="sound" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+
+<script>
+
+let alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+let wall=document.getElementById("wall");
+
+/* create alphabet */
+
+alphabet.split("").forEach(l=>{
+let span=document.createElement("span");
+span.innerText=l;
+wall.appendChild(span);
+});
+
+/* lights */
+
+let colors=["red","yellow","blue","green","orange"];
+let bulbs=[];
+
+for(let i=0;i<26;i++){
+
+let b=document.createElement("div");
+b.className="light";
+
+b.style.top=(120+Math.random()*200)+"px";
+b.style.left=(50+i*45)+"px";
+
+let color=colors[Math.floor(Math.random()*colors.length)];
+b.dataset.color=color;
+
+document.body.appendChild(b);
+
+bulbs.push(b);
+}
+
+/* message animation */
+
+let message="HAPPY BIRTHDAY DUSHYANT";
+let letters=document.querySelectorAll(".wall span");
+let sound=document.getElementById("sound");
+
+let i=0;
+
+function animate(){
+
+if(i>=message.length) return;
+
+let char=message[i];
+
+if(char!==" "){
+
+let index=alphabet.indexOf(char);
+
+letters[index].classList.add("glow");
+
+let bulb=bulbs[index];
+bulb.style.background=bulb.dataset.color;
+bulb.style.boxShadow=`0 0 20px ${bulb.dataset.color}`;
+
+sound.currentTime=0;
+sound.play();
+
+}
+
+i++;
+setTimeout(animate,700);
+
+}
+
+setTimeout(animate,1200);
+
+</script>
+
+</body>
+</html>
